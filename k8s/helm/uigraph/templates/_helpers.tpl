@@ -186,6 +186,7 @@ Usage: $ap := include "uigraph.autopilot" . | fromYaml
 {{- define "uigraph.autopilot" -}}
 {{- $defaults := dict
     "enabled" false
+    "orgAllowlist" ""
     "image" (dict "repository" "uigraph/uigraph-autopilot" "tag" "0.1.0")
     "replicaCount" 1
     "port" 8086

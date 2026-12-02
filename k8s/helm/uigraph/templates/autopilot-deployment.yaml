@@ -43,6 +43,12 @@ spec:
               value: {{ $ap.port | quote }}
             - name: LOG_LEVEL
               value: {{ $ap.logLevel | quote }}
+            - name: AUTOPILOT_ENABLED
+              value: 'true'
+            {{- if $ap.orgAllowlist }}
+            - name: AUTOPILOT_ORG_ALLOWLIST
+              value: {{ $ap.orgAllowlist | quote }}
+            {{- end }}
             {{- if $ap.database.urlFromSecret }}
             - name: DATABASE_URL
               valueFrom:

@@ -365,7 +365,12 @@ mcp:
 # Autopilot (uigraph-autopilot). Optional, off by default: nothing below renders unless
 # enabled is true. It owns its own Postgres database and runs its migrations on startup.
 autopilot:
+  # The deployment switch: true runs uigraph-autopilot and sets AUTOPILOT_ENABLED=true on it, the
+  # API and the MCP server. Each organization then turns it on itself (an org admin, in the
+  # Autopilot page); until then it does nothing for that organization.
   enabled: false
+  # Comma-separated organization ids that may turn it on. Empty: any organization.
+  orgAllowlist: ''
   image:
     repository: uigraph/uigraph-autopilot
     tag: '0.1.0'

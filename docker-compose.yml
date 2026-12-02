@@ -34,6 +34,7 @@ services:
       # Autopilot (profile "autopilot"). Shared with uigraph-autopilot. Local evaluation only.
       AUTOPILOT_INTERNAL_TOKEN: 'local-evaluation-autopilot-token-0123456789'
       AUTOPILOT_INTERNAL_URL: 'http://uigraph-autopilot:8086'
+      AUTOPILOT_ENABLED: '${AUTOPILOT_ENABLED:-false}'
     depends_on:
       postgres: { condition: service_healthy }
       redis: { condition: service_healthy }
@@ -124,6 +125,7 @@ services:
       UIGRAPH_INTERNAL_TOKEN: 'local-evaluation-internal-token-0123456789'
       # Autopilot MCP tools; they answer "Autopilot unavailable" unless the autopilot profile runs.
       AUTOPILOT_URL: 'http://uigraph-autopilot:8086'
+      AUTOPILOT_ENABLED: '${AUTOPILOT_ENABLED:-false}'
     depends_on:
       uigraph-api: { condition: service_healthy }
     # No healthcheck: this image is a scratch/distroless build (just the static /mcp binary,
@@ -143,6 +145,7 @@ services:
       DATABASE_URL: 'postgres://uigraph:devpassword@postgres:5432/autopilot?sslmode=disable'
       LOG_LEVEL: 'info'
       UIGRAPH_API_INTERNAL_URL: 'http://uigraph-api:8080'
+      AUTOPILOT_ENABLED: '${AUTOPILOT_ENABLED:-false}'
       AUTOPILOT_INTERNAL_TOKEN: 'local-evaluation-autopilot-token-0123456789'
       # Seals stored model keys and Linear tokens. Local evaluation only: generate your own with
       # `openssl rand -base64 32` for anything real.

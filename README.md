@@ -101,10 +101,10 @@ uigraph-mcp auth default-org "Main Org"
 Off by default. Start it with its profile:
 
 ```bash
-docker compose --profile autopilot up -d
+AUTOPILOT_ENABLED=true docker compose --profile autopilot up -d
 ```
 
-This adds `uigraph-autopilot` on **http://localhost:8086** and creates its `autopilot` database on the bundled Postgres. Needs port 8086 free.
+`AUTOPILOT_ENABLED` is the deployment switch and defaults to off; an organization admin then turns Autopilot on for the organization in the Autopilot page. This adds `uigraph-autopilot` on **http://localhost:8086** and creates its `autopilot` database on the bundled Postgres. Needs port 8086 free.
 
 </details>
 

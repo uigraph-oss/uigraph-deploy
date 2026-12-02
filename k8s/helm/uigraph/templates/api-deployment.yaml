@@ -134,6 +134,8 @@ spec:
                   optional: true
             - name: AUTOPILOT_INTERNAL_URL
               value: {{ include "uigraph.internalAutopilotUrl" (dict "root" . "ap" $ap) | quote }}
+            - name: AUTOPILOT_ENABLED
+              value: 'true'
             {{- end }}
           envFrom:
             - configMapRef:
