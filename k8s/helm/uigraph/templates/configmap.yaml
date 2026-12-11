@@ -11,6 +11,8 @@ data:
   UIGRAPH_FRONTEND_URL: {{ include "uigraph.frontendUrl" . | quote }}
   UIGRAPH_MCP_PUBLIC_URL: {{ include "uigraph.mcpPublicUrl" . | quote }}
   UIGRAPH_INTERNAL_FRONTEND_URL: {{ include "uigraph.internalFrontendUrl" . | quote }}
+  # The api calls the gateway's internal AI routes (explaining a playbook step's tool result).
+  UIGRAPH_GATEWAY_URL: {{ include "uigraph.internalGatewayUrl" . | quote }}
   {{- if .Values.app.cookieDomain }}
   UIGRAPH_COOKIE_DOMAIN: {{ .Values.app.cookieDomain | quote }}
   {{- end }}

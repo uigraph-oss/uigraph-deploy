@@ -103,6 +103,14 @@ spec:
                 secretKeyRef:
                   name: {{ include "uigraph.secretName" . }}
                   key: {{ .Values.secrets.keys.githubWebhookSecret }}
+            # The gateway's own internal token, so the api can call its internal AI routes. Same
+            # key the gateway reads; optional so a Secret without it leaves those features off.
+            - name: GATEWAY_AI_INTERNAL_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "uigraph.secretName" . }}
+                  key: {{ .Values.secrets.keys.gatewayInternalToken | default "gateway-internal-token" }}
+                  optional: true
             {{- if .Values.app.enterpriseEnabled }}
             - name: SLACK_CLIENT_SECRET
               valueFrom:
